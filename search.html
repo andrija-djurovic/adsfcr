@@ -69,7 +69,7 @@ function parse(md) {
     const head = line.match(/^\s*<b>(.*?)<\/b>/);
     if (head) { section = clean(head[1]); group = ""; parent = null; continue; }
     // A bullet without a link, such as "- Blockwise (modular) Model Designs:", starts a subgroup
-    const label = line.match(/^\s{0,3}[-*]\s+(?!\[)(.+?):?\s*$/);
+    const label = line.match(/^\s{0,3}[-*]\s+(?!\s*\[)(.+?):?\s*$/);
     if (label) { group = clean(label[1]); parent = null; continue; }
     const m = line.match(/^(\s*)[-*]\s+\[(.+?)\]\((https?:\/\/[^)\s]+)\)/);
     if (!m || !section) continue;
