@@ -9,6 +9,8 @@
 [![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](#)
 
+🔎 [Search all topics](https://andrija-djurovic.github.io/adsfcr/search.html)
+
 <p align="center">
 <img src="./figures/cover.jpg" alt="cover" width = "70%">
 </p>
