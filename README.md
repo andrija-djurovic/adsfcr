@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://andrija-djurovic.github.io/adsfcr/search.html">
-    <img src="https://img.shields.io/badge/%F0%9F%94%8E_Search_all_topics-0F766E?style=for-the-badge" alt="Search all topics" height="45">
+    <img src="./figures/search_button.svg" alt="Search all topics" width="360">
   </a>
 </p>
 
