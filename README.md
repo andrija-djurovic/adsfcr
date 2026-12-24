@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://andrija-djurovic.github.io/adsfcr/search.html">
-    <img src="./figures/search_button.svg" alt="Search all topics" width="360">
+    <img src="./figures/search_button.svg" alt="Search all topics" width="300">
   </a>
 </p>
 
