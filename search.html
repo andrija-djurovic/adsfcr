@@ -64,16 +64,23 @@ const clean = s => s.replace(/<[^>]*>|`/g, "");
 
 function parse(md) {
   const out = [];
-  let section = "";
+  let section = "", group = "", parent = null;
   for (const line of md.split("\n")) {
     const head = line.match(/^\s*<b>(.*?)<\/b>/);
-    if (head) { section = clean(head[1]); continue; }
-    const m = line.match(/^(\s*)-\s+\[(.+?)\]\((https?:\/\/[^)\s]+)\)/);
+    if (head) { section = clean(head[1]); group = ""; parent = null; continue; }
+    // A bullet without a link, such as "- Blockwise (modular) Model Designs:", starts a subgroup
+    const label = line.match(/^\s{0,3}[-*]\s+(?!\[)(.+?):?\s*$/);
+    if (label) { group = clean(label[1]); parent = null; continue; }
+    const m = line.match(/^(\s*)[-*]\s+\[(.+?)\]\((https?:\/\/[^)\s]+)\)/);
     if (!m || !section) continue;
     const link = { title: clean(m[2]), url: m[3] };
-    // Indented lines (R code, Python code, datasets) belong to the entry above
-    if (m[1].length >= 4 && out.length) out[out.length - 1].extra.push(link);
-    else out.push({ ...link, section, extra: [] });
+    const indented = m[1].length >= 4;
+    // Indented lines under a linked topic (R code, Python code, datasets) belong to it
+    if (indented && parent) { parent.extra.push(link); continue; }
+    if (!indented) group = "";
+    const item = { ...link, section, group, extra: [] };
+    out.push(item);
+    parent = indented ? null : item;
   }
   return out;
 }
@@ -103,6 +110,7 @@ function entry(it, words) {
   // Move "(pdf, presentation, ...)" from the title to a second line
   const m = it.title.match(/^(.*?)\s*\(((?:pdf|html|manual)[^()]*)\)$/i);
   const li = el("li", anchor(it.url, ...mark(m ? m[1] : it.title, words)));
+  if (it.group) li.append(el("div", ...mark(it.group, words)));
   if (m) li.append(el("div", m[2]));
   if (it.extra.length) li.append(el("div", ...it.extra.map(e => anchor(e.url, e.title))));
   return li;
@@ -122,7 +130,7 @@ function chips() {
 function show() {
   const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = items.filter(it => {
-    const text = [it.section, it.title, ...it.extra.map(e => e.title)].join(" ").toLowerCase();
+    const text = [it.section, it.group, it.title, ...it.extra.map(e => e.title)].join(" ").toLowerCase();
     return (!area || it.section === area) && words.every(w => text.includes(w));
   });
   $("status").textContent = hits.length
