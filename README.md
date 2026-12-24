@@ -9,7 +9,11 @@
 [![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](#)
 
-🔎 [Search all topics](https://andrija-djurovic.github.io/adsfcr/search.html)
+<p align="center">
+  <a href="https://andrija-djurovic.github.io/adsfcr/search.html">
+    <img src="https://img.shields.io/badge/%F0%9F%94%8E_Search_all_topics-0F766E?style=for-the-badge" alt="Search all topics" height="45">
+  </a>
+</p>
 
 <p align="center">
 <img src="./figures/cover.jpg" alt="cover" width = "70%">
